@@ -1,0 +1,163 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="login.master.cs" Inherits="cafe_temp.admin.login" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title></title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                <!DOCTYPE html>
+                <html lang="en">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>Admin Login - Café Delight</title>
+                    <link rel="stylesheet" href="../styles.css">
+                    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+                    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+                </head>
+                <body>
+                    <!-- Navigation Bar -->
+                    <nav class="navbar">
+                        <div class="nav-container">
+                            <div class="nav-logo">
+                                <i class="fas fa-coffee"></i>
+                                <span>Café Delight</span>
+                            </div>
+                            <ul class="nav-menu">
+                                <li class="nav-item">
+                                    <a href="../index.html" class="nav-link">
+                                        <i class="fas fa-home"></i>
+                                        Back to Home
+                                    </a>
+                                </li>
+                            </ul>
+                            <div class="hamburger">
+                                <span class="bar"></span>
+                                <span class="bar"></span>
+                                <span class="bar"></span>
+                            </div>
+                        </div>
+                    </nav>
+            </asp:ContentPlaceHolder>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder2" runat="server">
+                <section class="auth-section">
+                    <div class="auth-container">
+                        <div class="auth-card">
+                            <div class="auth-header">
+                                <div class="admin-badge">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h1>Admin Login</h1>
+                                <p>Access the administrative dashboard</p>
+                            </div>
+
+                            <form id="adminLoginForm" class="auth-form">
+                                <div class="form-group">
+                                    <label for="adminEmail">
+                                        <i class="fas fa-envelope"></i>
+                                        Email Address
+                                    </label>
+                                    <input type="email" id="adminEmail" name="email" placeholder="admin@cafedelight.com" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="adminPassword">
+                                        <i class="fas fa-lock"></i>
+                                        Password
+                                    </label>
+                                    <div class="password-input">
+                                        <input type="password" id="adminPassword" name="password" placeholder="Enter your password" required>
+                                        <button type="button" class="toggle-password" id="togglePassword">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="form-options">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="remember">
+                                        <span>Remember me</span>
+                                    </label>
+                                    <a href="#" class="forgot-password">Forgot password?</a>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-full">
+                                    <i class="fas fa-sign-in-alt"></i>
+                                    Login to Dashboard
+                                </button>
+                            </form>
+
+                            <div class="auth-footer">
+                                <p>Need an admin account? <a href="register.html">Register here</a></p>
+                                <div class="security-notice">
+                                    <i class="fas fa-info-circle"></i>
+                                    <p>This area is restricted to authorized administrators only. All login attempts are logged.</p>
+                                </div>
+                                <div class="demo-credentials">
+                                    <p><strong>Demo Credentials:</strong></p>
+                                    <p>Email: admin@cafedelight.com</p>
+                                    <p>Password: admin123</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </asp:ContentPlaceHolder>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder3" runat="server">
+                <div id="notificationContainer"></div>
+
+                <script src="../script.js"></script>
+                <script src="admin.js"></script>
+                <!-- Code injected by live-server -->
+                <script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+                </script>
+</body>
+</html>
+
+</asp:ContentPlaceHolder>
+        </div>
+    </form>
+</body>
+</html>

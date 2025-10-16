@@ -1,0 +1,464 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Index.master.cs" Inherits="cafe_temp.admin.Index" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title></title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                <!DOCTYPE html>
+                <html lang="en">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>Admin Dashboard - Café Delight</title>
+                    <link rel="stylesheet" href="../styles.css">
+                    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+                    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+                </head>
+                <body>
+                    <!-- Admin Navigation -->
+                    <nav class="admin-navbar">
+                        <div class="admin-nav-container">
+                            <div class="admin-logo">
+                                <i class="fas fa-coffee"></i>
+                                <span>Café Delight Admin</span>
+                            </div>
+                            <div class="admin-nav-menu">
+                                <a href="../index.html" class="admin-nav-link">
+                                    <i class="fas fa-home"></i>
+                                    Back to Site
+                                </a>
+                                <a href="#" class="admin-nav-link" id="logoutBtn">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    Logout
+                                </a>
+                            </div>
+                        </div>
+                    </nav>
+
+                    <!-- Admin Sidebar -->
+                    <div class="admin-sidebar">
+                        <div class="sidebar-menu">
+                            <a href="Index.aspx" class="sidebar-item active">
+                                <i class="fas fa-tachometer-alt"></i>
+                                Dashboard
+                            </a>
+                            <a href="menu.aspx" class="sidebar-item">
+                                <i class="fas fa-utensils"></i>
+                                Menu Management
+                            </a>
+                            <a href="bookings.aspx" class="sidebar-item">
+                                <i class="fas fa-calendar-check"></i>
+                                Bookings
+                            </a>
+                            <a href="users.aspx" class="sidebar-item">
+                                <i class="fas fa-users"></i>
+                                Users
+                            </a>
+                            <a href="orders.aspx" class="sidebar-item">
+                                <i class="fas fa-shopping-cart"></i>
+                                Orders
+                            </a>
+                            <a href="analytics.aspx" class="sidebar-item">
+                                <i class="fas fa-chart-bar"></i>
+                                Analytics
+                            </a>
+                            <a href="settings.aspx" class="sidebar-item">
+                                <i class="fas fa-cog"></i>
+                                Settings
+                            </a>
+                        </div>
+                    </div>
+            </asp:ContentPlaceHolder>
+
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder2" runat="server">
+                <div class="admin-main">
+                    <!-- Dashboard Tab -->
+                    <div class="admin-tab-content active" id="dashboard">
+                        <div class="admin-header">
+                            <h1>Dashboard</h1>
+                            <p>Welcome back! Here's what's happening at Café Delight.</p>
+                        </div>
+                        <div class="dashboard-stats">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>Total Orders</h3>
+                                    <p class="stat-number" id="totalOrders">1,247</p>
+                                    <span class="stat-change positive">+12% from last month</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>Today's Bookings</h3>
+                                    <p class="stat-number" id="todayBookings">23</p>
+                                    <span class="stat-change positive">+5 from yesterday</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>Active Users</h3>
+                                    <p class="stat-number" id="activeUsers">892</p>
+                                    <span class="stat-change positive">+8% from last week</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>Revenue</h3>
+                                    <p class="stat-number" id="revenue">$12,450</p>
+                                    <span class="stat-change positive">+15% from last month</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dashboard-content">
+                            <div class="dashboard-section">
+                                <h2>Recent Orders</h2>
+                                <div class="table-container">
+                                    <table class="admin-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Order ID</th>
+                                                <th>Customer</th>
+                                                <th>Items</th>
+                                                <th>Total</th>
+                                                <th>Status</th>
+                                                <th>Time</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="recentOrdersTable">
+                                            <!-- Recent orders will be populated here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="dashboard-section">
+                                <h2>Today's Bookings</h2>
+                                <div class="bookings-list" id="todayBookingsList">
+                                    <!-- Today's bookings will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Menu Management Tab -->
+                    <div class="admin-tab-content" id="menu">
+                        <div class="admin-header">
+                            <h1>Menu Management</h1>
+                            <button class="btn btn-primary" id="addMenuItem">
+                                <i class="fas fa-plus"></i>
+                                Add New Item
+                            </button>
+                        </div>
+                        <div class="menu-management">
+                            <div class="menu-filters">
+                                <select id="categoryFilter">
+                                    <option value="all">All Categories</option>
+                                    <option value="coffee">Coffee</option>
+                                    <option value="pastries">Pastries</option>
+                                    <option value="sandwiches">Sandwiches</option>
+                                    <option value="beverages">Beverages</option>
+                                </select>
+                                <input type="text" id="menuSearch" placeholder="Search menu items...">
+                            </div>
+                            <div class="table-container">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Category</th>
+                                            <th>Price</th>
+                                            <th>Description</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="menuTableBody">
+                                        <!-- Menu items will be populated here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bookings Tab -->
+                    <div class="admin-tab-content" id="bookings">
+                        <div class="admin-header">
+                            <h1>Reservation Management</h1>
+                            <div class="header-actions">
+                                <select id="bookingFilter">
+                                    <option value="all">All Bookings</option>
+                                    <option value="today">Today</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="confirmed">Confirmed</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="bookings-management">
+                            <div class="table-container">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Phone</th>
+                                            <th>Date & Time</th>
+                                            <th>Guests</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="bookingsTableBody">
+                                        <!-- Bookings will be populated here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Users Tab -->
+                    <div class="admin-tab-content" id="users">
+                        <div class="admin-header">
+                            <h1>User Management</h1>
+                            <div class="header-actions">
+                                <input type="text" id="userSearch" placeholder="Search users...">
+                            </div>
+                        </div>
+                        <div class="users-management">
+                            <div class="table-container">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Phone</th>
+                                            <th>Join Date</th>
+                                            <th>Orders</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="usersTableBody">
+                                        <!-- Users will be populated here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Orders Tab -->
+                    <div class="admin-tab-content" id="orders">
+                        <div class="admin-header">
+                            <h1>Order Management</h1>
+                            <div class="header-actions">
+                                <select id="orderFilter">
+                                    <option value="all">All Orders</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="in-progress">In Progress</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="orders-management">
+                            <div class="table-container">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Order ID</th>
+                                            <th>Customer</th>
+                                            <th>Items</th>
+                                            <th>Total</th>
+                                            <th>Status</th>
+                                            <th>Date</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="ordersTableBody">
+                                        <!-- Orders will be populated here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analytics Tab -->
+                    <div class="admin-tab-content" id="analytics">
+                        <div class="admin-header">
+                            <h1>Analytics & Reports</h1>
+                            <div class="header-actions">
+                                <select id="analyticsPeriod">
+                                    <option value="7">Last 7 days</option>
+                                    <option value="30">Last 30 days</option>
+                                    <option value="90">Last 90 days</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="analytics-content">
+                            <div class="analytics-charts">
+                                <div class="chart-container">
+                                    <h3>Sales Overview</h3>
+                                    <div class="chart-placeholder">
+                                        <i class="fas fa-chart-line"></i>
+                                        <p>Sales chart would be displayed here</p>
+                                    </div>
+                                </div>
+                                <div class="chart-container">
+                                    <h3>Popular Items</h3>
+                                    <div class="chart-placeholder">
+                                        <i class="fas fa-chart-pie"></i>
+                                        <p>Popular items chart would be displayed here</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="analytics-summary">
+                                <h3>Key Metrics</h3>
+                                <div class="metrics-grid">
+                                    <div class="metric-item">
+                                        <h4>Average Order Value</h4>
+                                        <p>$8.45</p>
+                                    </div>
+                                    <div class="metric-item">
+                                        <h4>Peak Hours</h4>
+                                        <p>8:00 AM - 10:00 AM</p>
+                                    </div>
+                                    <div class="metric-item">
+                                        <h4>Customer Retention</h4>
+                                        <p>78%</p>
+                                    </div>
+                                    <div class="metric-item">
+                                        <h4>Table Occupancy</h4>
+                                        <p>65%</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings Tab -->
+                    <div class="admin-tab-content" id="settings">
+                        <div class="admin-header">
+                            <h1>Settings</h1>
+                            <p>Manage your admin account and application settings</p>
+                        </div>
+                        <div class="settings-content">
+                            <div class="settings-section">
+                                <h3>Account Information</h3>
+                                <div class="settings-form">
+                                    <div class="form-group">
+                                        <label>Name</label>
+                                        <input type="text" id="adminName" placeholder="Administrator Name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Email</label>
+                                        <input type="email" id="adminEmail" placeholder="admin@cafedelight.com">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Role</label>
+                                        <input type="text" id="adminRole" value="Super Administrator" readonly>
+                                    </div>
+                                    <button class="btn btn-primary">Update Profile</button>
+                                </div>
+                            </div>
+                            <div class="settings-section">
+                                <h3>Change Password</h3>
+                                <div class="settings-form">
+                                    <div class="form-group">
+                                        <label>Current Password</label>
+                                        <input type="password" placeholder="Enter current password">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>New Password</label>
+                                        <input type="password" placeholder="Enter new password">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Confirm New Password</label>
+                                        <input type="password" placeholder="Confirm new password">
+                                    </div>
+                                    <button class="btn btn-primary">Change Password</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add/Edit Menu Item Modal -->
+                <div class="modal" id="menuItemModal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2 id="modalTitle">Add Menu Item</h2>
+                            <button class="close-modal" id="closeMenuModal">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="menuItemForm">
+                                <div class="form-group">
+                                    <label for="itemName">Item Name</label>
+                                    <input type="text" id="itemName" name="name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="itemCategory">Category</label>
+                                    <select id="itemCategory" name="category" required>
+                                        <option value="coffee">Coffee</option>
+                                        <option value="pastries">Pastries</option>
+                                        <option value="sandwiches">Sandwiches</option>
+                                        <option value="beverages">Beverages</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="itemPrice">Price</label>
+                                    <input type="number" id="itemPrice" name="price" step="0.01" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="itemDescription">Description</label>
+                                    <textarea id="itemDescription" name="description" rows="3"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="itemStatus">Status</label>
+                                    <select id="itemStatus" name="status">
+                                        <option value="active">Active</option>
+                                        <option value="inactive">Inactive</option>
+                                    </select>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" id="cancelMenuModal">Cancel</button>
+                            <button type="button" class="btn btn-primary" id="saveMenuItem">Save Item</button>
+                        </div>
+                    </div>
+                </div>
+
+            </asp:ContentPlaceHolder>
+
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder3" runat="server">
+                <!-- Modal Overlay -->
+                <div class="modal-overlay" id="modalOverlay"></div>
+
+                <script src="admin-simple.js"></script>
+</body>
+</html>
+
+</asp:ContentPlaceHolder>
+        </div>
+    </form>
+</body>
+</html>

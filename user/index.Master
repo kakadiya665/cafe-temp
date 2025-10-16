@@ -1,0 +1,261 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="index.master.cs" Inherits="cafe_temp.user.index" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title></title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                <!DOCTYPE html>
+                <html lang="en">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>Café Delight - Modern Coffee Shop</title>
+                    <link rel="stylesheet" href="styles.css">
+                    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+                    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+                </head>
+                <body>
+                    <!-- Navigation Bar -->
+                    <nav class="navbar">
+                        <div class="nav-container">
+                            <div class="nav-logo">
+                                <i class="fas fa-coffee"></i>
+                                <span>Café Delight</span>
+                            </div>
+                            <ul class="nav-menu">
+                                <li class="nav-item">
+                                    <a href="index.aspx" class="nav-link active">Home</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="menu.aspx" class="nav-link">Menu</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="about.aspx" class="nav-link">About</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="contact.aspx" class="nav-link">Contact</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="book.aspx" class="nav-link">Book Table</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="cart.aspx" class="nav-link">Your Cart</a>
+                                </li>
+                                <%-- <li class="nav-item">
+                    <a href="#" class="nav-link" id="cartIcon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                </li>--%>
+                                <%--                                <li class="nav-item" id="loginNavItem">
+                                    <a href="login.aspx" class="nav-link">User Login</a>
+                                    <a href="Register.aspx" class="nav-link">User Register</a>
+                                </li>
+                                <li class="nav-item" id="profileNavItem" style="display: none;">
+                                    <div class="profile-dropdown">
+                                        <a href="#" class="nav-link profile-toggle">
+                                            <i class="fas fa-user"></i>
+                                            <span id="userName">Profile</span>
+                                            <i class="fas fa-chevron-down"></i>
+                                        </a>
+                                        <div class="profile-menu">
+                                            <a href="#" class="profile-menu-item" id="profileLink">
+                                                <i class="fas fa-user"></i>
+                                                My Profile
+                                            </a>
+                                            <a href="#" class="profile-menu-item" id="ordersLink">
+                                                <i class="fas fa-shopping-bag"></i>
+                                                My Orders
+                                            </a>
+                                            <a href="#" class="profile-menu-item" id="bookingsLink">
+                                                <i class="fas fa-calendar-check"></i>
+                                                My Bookings
+                                            </a>
+                                            <div class="profile-menu-divider"></div>
+                                            <a href="#" class="profile-menu-item" id="logoutLink">
+                                                <i class="fas fa-sign-out-alt"></i>
+                                                Logout
+                                            </a>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="admin/login.aspx" class="nav-link admin-login-link">Admin Login</a>
+                                </li>--%>
+                                <li class="nav-item">
+                                    <a>
+                                        <asp:LinkButton ID="lblogout" runat="server">Logout</asp:LinkButton></a>
+                                </li>
+                            </ul>
+                            <div class="hamburger">
+                                <span class="bar"></span>
+                                <span class="bar"></span>
+                                <span class="bar"></span>
+                            </div>
+                        </div>
+                    </nav>
+            </asp:ContentPlaceHolder>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder2" runat="server">
+                <section class="hero">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Welcome to Café Delight</h1>
+                        <p class="hero-subtitle">Experience the perfect blend of coffee, comfort, and community</p>
+                        <div class="hero-buttons">
+                            <a href="menu.html" class="btn btn-primary">Explore Menu</a>
+                            <a href="book.html" class="btn btn-secondary">Book a Table</a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <div class="hero-image-container">
+                            <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Beautiful coffee cup with latte art" class="hero-main-image">
+                            <div class="floating-elements">
+                                <div class="floating-coffee">
+                                    <i class="fas fa-coffee"></i>
+                                </div>
+                                <div class="floating-croissant">
+                                    <i class="fas fa-cookie-bite"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Featured Items Section -->
+                <section class="featured">
+                    <div class="container">
+                        <h2 class="section-title">Featured Items</h2>
+                        <div class="featured-grid">
+                            <div class="featured-item">
+                                <div class="item-image">
+                                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Signature Coffee" class="featured-image">
+                                </div>
+                                <h3>Signature Coffee</h3>
+                                <p>Our house blend with rich, smooth flavor</p>
+                                <div class="item-price">$4.99</div>
+                                <button class="btn btn-small add-to-cart" data-item="Signature Coffee" data-price="4.99">Add to Cart</button>
+                            </div>
+                            <div class="featured-item">
+                                <div class="item-image">
+                                    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Chocolate Croissant" class="featured-image">
+                                </div>
+                                <h3>Chocolate Croissant</h3>
+                                <p>Freshly baked with premium chocolate</p>
+                                <div class="item-price">$3.99</div>
+                                <button class="btn btn-small add-to-cart" data-item="Chocolate Croissant" data-price="3.99">Add to Cart</button>
+                            </div>
+                            <div class="featured-item">
+                                <div class="item-image">
+                                    <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Iced Latte" class="featured-image">
+                                </div>
+                                <h3>Iced Latte</h3>
+                                <p>Refreshing cold coffee with milk</p>
+                                <div class="item-price">$5.49</div>
+                                <button class="btn btn-small add-to-cart" data-item="Iced Latte" data-price="5.49">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Why Choose Us Section -->
+                <section class="why-choose">
+                    <div class="container">
+                        <h2 class="section-title">Why Choose Us?</h2>
+                        <div class="features-grid">
+                            <div class="feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-leaf"></i>
+                                </div>
+                                <h3>Fresh Ingredients</h3>
+                                <p>We use only the freshest, locally sourced ingredients</p>
+                            </div>
+                            <div class="feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <h3>Fast Service</h3>
+                                <p>Quick and efficient service without compromising quality</p>
+                            </div>
+                            <div class="feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <h3>Made with Love</h3>
+                                <p>Every item is crafted with passion and attention to detail</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Cart Sidebar -->
+                <div class="cart-sidebar" id="cartSidebar">
+                    <div class="cart-header">
+                        <h3>Shopping Cart</h3>
+                        <button class="close-cart" id="closeCart">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="cart-items" id="cartItems">
+                        <!-- Cart items will be added here dynamically -->
+                    </div>
+                    <div class="cart-footer">
+                        <div class="cart-total">
+                            <strong>Total: $<span id="cartTotal">0.00</span></strong>
+                        </div>
+                        <button class="btn btn-primary checkout-btn">Checkout</button>
+                    </div>
+                </div>
+
+                <!-- Cart Overlay -->
+                <div class="cart-overlay" id="cartOverlay"></div>
+            </asp:ContentPlaceHolder>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder3" runat="server">
+                <footer class="footer">
+                    <div class="container">
+                        <div class="footer-content">
+                            <div class="footer-section">
+                                <h3>Café Delight</h3>
+                                <p>Your perfect coffee destination</p>
+                                <div class="social-links">
+                                    <a href="#"><i class="fab fa-facebook"></i></a>
+                                    <a href="#"><i class="fab fa-instagram"></i></a>
+                                    <a href="#"><i class="fab fa-twitter"></i></a>
+                                </div>
+                            </div>
+                            <div class="footer-section">
+                                <h4>Quick Links</h4>
+                                <ul>
+                                    <li><a href="menu.html">Menu</a></li>
+                                    <li><a href="about.html">About Us</a></li>
+                                    <li><a href="contact.html">Contact</a></li>
+                                    <li><a href="book.html">Book a Table</a></li>
+                                </ul>
+                            </div>
+                            <div class="footer-section">
+                                <h4>Contact Info</h4>
+                                <p><i class="fas fa-map-marker-alt"></i>123 Coffee Street, City</p>
+                                <p><i class="fas fa-phone"></i>(555) 123-4567</p>
+                                <p><i class="fas fa-envelope"></i>info@cafedelight.com</p>
+                            </div>
+                        </div>
+                        <div class="footer-bottom">
+                            <p>&copy; 2024 Café Delight. All rights reserved.</p>
+                        </div>
+                    </div>
+                </footer>
+
+                <script src="script.js"></script>
+</body>
+</html>
+</asp:ContentPlaceHolder>
+        </div>
+    </form>
+</body>
+</html>
